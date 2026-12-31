@@ -69,13 +69,19 @@ module SkipTheRest
       end
       data = JSON.parse(answer.body.to_s)
       raise Error, "an answer in another shape than expected" unless data.is_a?(Hash)
-      raise Error, data["error"] || "the API answered #{answer.code}" if data["error"] || !answer.is_a?(Net::HTTPSuccess)
+      raise Error, reason(data["error"]) if data["error"]
+      raise Error, "the API answered #{answer.code}" unless answer.is_a?(Net::HTTPSuccess)
 
       data
     rescue JSON::ParserError
       raise Error, "the API answered #{answer.code} without words"
     rescue SystemCallError, SocketError, IOError, Timeout::Error, OpenSSL::SSL::SSLError => e
       raise Error, "no connection: #{e.message}"
+    end
+
+    # The API ends a no with a hint for assistants, about a tool of theirs called submit.
+    def reason(text)
+      text.to_s.sub(/ submit takes one.*/m, "")
     end
   end
 end
