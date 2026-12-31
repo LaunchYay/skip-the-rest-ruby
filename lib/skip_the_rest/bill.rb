@@ -39,7 +39,7 @@ module SkipTheRest
         source ? "#{line}\n#{" " * (wide + 8)}#{source.page}, seen #{source.seen}" : line
       end
       sum = totals.map { |currency, amount| "#{currency} #{format("%.2f", amount)}" }.join(" + ")
-      lines << "" << "Together: #{sum.empty? ? "nothing" : sum} a month#{", without #{open.size} that have no sum" if open.any?}"
+      lines << "" << "Together: #{sum.empty? ? "nothing" : sum} a month#{", #{open.size} without a sum" if open.any?}"
       lines.join("\n")
     end
   end
