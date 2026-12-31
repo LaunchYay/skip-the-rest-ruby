@@ -1,0 +1,24 @@
+name: test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ruby: ["3.0", "3.4"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "${{ matrix.ruby }}", bundler-cache: true }
+      - run: bundle exec rake test
+      - run: gem build --strict skip-the-rest.gemspec && gem install ./skip-the-rest-*.gem
+      - name: the real API
+        run: |
+          cd / && { software-bill calendly 7 clockify 10; echo "ends with $?"; software-bill nosuchtool 2 || echo "ends with $?"; } | tee out.txt || true
+          { echo '```'; cat out.txt; echo '```'; } >> $GITHUB_STEP_SUMMARY
+        shell: bash {0}
