@@ -42,7 +42,7 @@ class SkipTheRestTest < Minitest::Test
   end
 
   def test_a_no_comes_with_its_reason
-    serve([404, { error: "We don't have nope." }], [502, "<html>"], [200, "[]"]) do |client|
+    serve([404, { error: "We don't have nope. submit takes one that is missing." }], [502, "<html>"], [200, "[]"]) do |client|
       assert_equal "We don't have nope.", assert_raises(SkipTheRest::Error) { client.cost("nope") }.message
       assert_match(/502/, assert_raises(SkipTheRest::Error) { client.cost("x") }.message)
       assert_raises(SkipTheRest::Error) { client.cost("x") }
@@ -61,7 +61,7 @@ class SkipTheRestTest < Minitest::Test
       assert_equal({ "USD" => 84, "EUR" => 49 }, bill.totals)
       assert_equal %w[Big nope typo], bill.open.map(&:name)
       assert_includes bill.to_s, "https://calendly.com/pricing, seen 2026-12-27"
-      assert bill.to_s.end_with?("Together: USD 84.00 + EUR 49.00 a month, without 3 that have no sum")
+      assert bill.to_s.end_with?("Together: USD 84.00 + EUR 49.00 a month, 3 without a sum")
     end
   end
 end
