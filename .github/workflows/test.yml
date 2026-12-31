@@ -18,7 +18,9 @@ jobs:
       - run: bundle exec rake test
       - run: gem build --strict skip-the-rest.gemspec && gem install ./skip-the-rest-*.gem
       - name: the real API
+        working-directory: /
         run: |
-          cd / && { software-bill calendly 7 clockify 10; echo "ends with $?"; software-bill nosuchtool 2 || echo "ends with $?"; } | tee out.txt || true
-          { echo '```'; cat out.txt; echo '```'; } >> $GITHUB_STEP_SUMMARY
-        shell: bash {0}
+          out=$(software-bill calendly 7 clockify 10)
+          echo "::notice::${out//$'\n'/%0A}"
+          ! no=$(software-bill nosuchtool 2)
+          echo "::notice::${no//$'\n'/%0A}"
