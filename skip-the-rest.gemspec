@@ -18,8 +18,7 @@ Gem::Specification.new do |spec|
     "homepage_uri" => spec.homepage,
     "source_code_uri" => "https://github.com/LaunchYay/skip-the-rest-ruby",
     "documentation_uri" => "https://github.com/LaunchYay/skip-the-rest-ruby#readme",
-    "bug_tracker_uri" => "https://github.com/LaunchYay/skip-the-rest-ruby/issues",
-    "rubygems_mfa_required" => "true"
+    "bug_tracker_uri" => "https://github.com/LaunchYay/skip-the-rest-ruby/issues"
   }
   spec.files = Dir["lib/**/*.rb"] + ["README.md", "LICENSE", "exe/software-bill"]
   spec.bindir = "exe"
