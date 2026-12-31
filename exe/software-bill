@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "skip_the_rest/bill"
+
+HELP = <<~TEXT
+  What a list of online tools costs a month, each with the page of its maker that shows the price.
+
+  software-bill calendly 7 hubspot 3    names, each with its number of people
+  software-bill tools.yml               a file with lines such as "calendly: 7"
+
+  Prices come from https://skiptherest.com. It sends the names and the numbers of people, nothing else.
+  Ends with 1 when a tool has no sum.
+TEXT
+
+if ARGV.empty? || ARGV.include?("--help")
+  puts HELP
+  exit(ARGV.empty? ? 2 : 0)
+end
+
+tools =
+  if ARGV.size == 1
+    begin
+      YAML.safe_load_file(ARGV.first)
+    rescue SystemCallError, Psych::Exception => e
+      abort "software-bill: #{e.message}"
+    end
+  elsif ARGV.size.even?
+    ARGV.each_slice(2).to_h { |tool, people| [tool, Integer(people, 10, exception: false)] }
+  end
+abort HELP unless tools.is_a?(Hash) && tools.any?
+
+bill = SkipTheRest::Bill.new(tools)
+puts bill
+exit(bill.open.empty? ? 0 : 1)
