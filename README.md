@@ -7,7 +7,7 @@ $ gem install skip-the-rest
 $ software-bill calendly 7 clockify 10
 Calendly     7  $84 a month, or $840 for a year at once
              https://calendly.com/pricing, seen 2026-12-27
-Clockify    10  $49.90 a month, or $479 for a year at once
+Clockify    10  $49.90 a month, or $478.80 for a year at once
              https://clockify.me/help/administration/subscription-plans, seen 2026-12-24
 
 Together: USD 133.90 a month
